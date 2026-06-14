@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import "tailwindcss";
+@import "./style/theme.css";
+/* @custom-variant dark (&:is(.dark *)); */
+
+@theme{
+  --font-title: var(--font-title);
+  --font-body: var(--font-body);
+  --color-primary: var(--color-primary);
+  --color-text-base: var(--color-text-base);
+  --color-text-mute: var(--color-text-mute);
+  --color-text-invert: var(--color-text-invert);
+  --color-background-base: var(--color-bg-base);    
+  --color-background-surface: var(--color-bg-surface);
+  --color-background-invert: var(--color-bg-invert);
+  --color-border-base: var(--color-border-base);
+  --color-border-mute: var(--color-border-mute);
+  --color-border-invert: var(--color-border-invert);  
+}
+
+@layer base{
+   body {
+    @apply bg-background-surface text-text-base;
+  }
+  h1,h2,h3,h4,h5,h6 {
+    @apply font-title break-normal;
+  }
+  h1{
+    @apply text-4xl md:text-6xl font-bold text-text-base leading-12 md:leading-20 tracking-tight 
+  }
+  h2{
+    @apply text-3xl md:text-4xl font-medium text-text-base leading-9 md:leading-11 tracking-tight
+  }
+  h3{
+    @apply text-xl md:text-2xl font-semibold text-text-base leading-7
+  }
+  h4{
+    @apply text-xl font-semibold text-text-base leading-6 
+  }
+  p {
+      @apply text-base text-text-base/80 font-body font-normal;
+  }
+  a,button{
+    @apply font-title font-medium text-text-mute hover:text-text-base;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  main,section{
+    @apply py-12 px-4 max-w-7xl mx-auto 
+  }
+  input{
+    @apply px-3 py-2.5 w-full mt-1 block border border-border-mute rounded-lg text-base font-title
+  }
+  label{
+    @apply text-text-base font-title text-sm font-medium
+  }
+  textarea{
+    @apply px-3 py-2.5 w-full mt-1 block border border-border-mute rounded-lg
+  }
+}
+
+
+.embla__viewport {
+  @apply overflow-hidden rounded-2xl
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}

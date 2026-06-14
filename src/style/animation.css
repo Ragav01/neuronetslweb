@@ -1,0 +1,38 @@
+
+@property --a{
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+
+.hero-spin {
+  background: conic-gradient(
+    from var(--a),
+    #3D4DFF,
+    #41E2FF,
+    #8D41FF
+  );
+  animation: animation 3s linear infinite;
+}
+@keyframes animation{
+  0%{
+    --a: 0deg;
+  }
+  25%{
+    --a:90deg
+  }
+  50%{
+    --a:180deg
+  }
+  75%{
+    --a:270deg
+  }
+  100%{
+    --a: 360deg;
+  }
+}
+
+
+.bg-gr{
+  background: radial-gradient(81.69% 81.69% at 50% 100%, #fff 0, rgba(11, 92, 255, 0) 100%), radial-gradient(101.75% 101.75% at 50% 79.94%, #0b5cff 0, rgba(11, 92, 255, 0) 100%), #00053d;
+}
